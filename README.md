@@ -46,8 +46,8 @@ binary-tree-visualizer/
 
 1. **Clone the repository** (or download it as a ZIP):
    ```bash
-   git clone https://github.com
-
+   git clone https://github.com/glaizapenero/binary-tree-visualizer.git
+   
    ```
 2. Open **Eclipse IDE** and go to **File > Import > General > Existing Projects into Workspace**.
 3. Select the cloned `binary-tree-visualizer` folder and click **Finish**.
