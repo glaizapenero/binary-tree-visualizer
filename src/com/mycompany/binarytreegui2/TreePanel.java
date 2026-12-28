@@ -8,13 +8,20 @@ import java.awt.RenderingHints;
 import javax.swing.JPanel;
 
 public class TreePanel extends JPanel {
+
     private final BinarySearchTree tree;
     private final int radius = 20;
     private final int vGap = 50;
+    private Integer highlightedKey = null;
 
     public TreePanel(BinarySearchTree tree) {
         this.tree = tree;
         setBackground(Color.WHITE);
+    }
+
+    public void setHighlightedKey(Integer key) {
+        highlightedKey = key;
+        repaint();
     }
 
     @Override
@@ -23,38 +30,71 @@ public class TreePanel extends JPanel {
 
         if (tree.root != null) {
             Graphics2D g2 = (Graphics2D) g;
+
             g2.setRenderingHint(
                 RenderingHints.KEY_ANTIALIASING,
                 RenderingHints.VALUE_ANTIALIAS_ON
             );
-            drawTree(g2, tree.root, getWidth() / 2,
-                     40, getWidth() / 4);
+
+            drawTree(
+                g2,
+                tree.root,
+                getWidth() / 2,
+                40,
+                getWidth() / 4
+            );
         }
     }
 
-    private void drawTree(Graphics2D g, Node node,
-                          int x, int y, int hGap) {
+    private void drawTree(Graphics2D g, Node node, int x, int y, int hGap) {
+
         if (node.left != null) {
             g.setColor(Color.BLACK);
             g.drawLine(x, y, x - hGap, y + vGap);
-            drawTree(g, node.left, x - hGap,
-                     y + vGap, hGap / 2);
+
+            drawTree(
+                g,
+                node.left,
+                x - hGap,
+                y + vGap,
+                hGap / 2
+            );
         }
 
         if (node.right != null) {
             g.setColor(Color.BLACK);
             g.drawLine(x, y, x + hGap, y + vGap);
-            drawTree(g, node.right, x + hGap,
-                     y + vGap, hGap / 2);
+
+            drawTree(
+                g,
+                node.right,
+                x + hGap,
+                y + vGap,
+                hGap / 2
+            );
         }
 
-        g.setColor(new Color(144, 238, 144));
-        g.fillOval(x - radius, y - radius,
-                   2 * radius, 2 * radius);
+        if (highlightedKey != null && node.key == highlightedKey) {
+            g.setColor(new Color(79, 195, 247)); // Sky Blue #4FC3F7
+        } else {
+            g.setColor(new Color(144, 238, 144)); // Light green
+        }
+
+        g.fillOval(
+            x - radius,
+            y - radius,
+            2 * radius,
+            2 * radius
+        );
 
         g.setColor(Color.BLACK);
-        g.drawOval(x - radius, y - radius,
-                   2 * radius, 2 * radius);
+
+        g.drawOval(
+            x - radius,
+            y - radius,
+            2 * radius,
+            2 * radius
+        );
 
         String valueStr = String.valueOf(node.key);
         FontMetrics fm = g.getFontMetrics();
