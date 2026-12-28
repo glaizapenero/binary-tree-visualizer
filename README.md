@@ -4,6 +4,14 @@ A Java-based desktop application for visualizing a **Binary Search Tree (BST)** 
 
 This project was developed as part of my programming and data structures coursework using **Java 21** and **Eclipse IDE**.
 
+## Features
+
+- **Insert:** Add integer values to the Binary Search Tree.
+- **Delete:** Remove nodes while maintaining BST properties.
+- **Search:** Find values in the tree and highlight matching nodes in Sky Blue.
+- **Visual Feedback:** Display messages for successful and unsuccessful searches.
+- **Interactive GUI:** Visualize the Binary Search Tree through a graphical interface.
+
 ## Download
 
 Download the latest version of Binary Tree Visualizer:
