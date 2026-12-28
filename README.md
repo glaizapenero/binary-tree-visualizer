@@ -35,6 +35,12 @@ binary-tree-visualizer/
 | `Node.java` | Individual tree node representation and data model |
 | `TreePanel.java` | Custom drawing panel that renders the BST visually |
 
+
+## Application Preview
+
+![Binary Tree Visualizer](binary-tree-visualizer.png)
+
+
 ## Getting Started
 
 ### Prerequisites
